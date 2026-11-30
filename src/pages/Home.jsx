@@ -11,37 +11,37 @@ import {
 ========================================================= */
 
 const IMAGES = {
-  logo: "https://res.cloudinary.com/daadrhhk9/image/upload/v1795616518/Fruite%CC%81_Green_Tree_Logo_nsldzd.png",
+  logo: "https://res.cloudinary.com/daadrhhk9/image/upload/f_auto,q_auto,w_400/v1795616518/Fruite%CC%81_Green_Tree_Logo_nsldzd.png",
 
   heroDesktop:
-    "https://res.cloudinary.com/daadrhhk9/image/upload/v1795186404/Vibrant_Fruit_Still_Life_on_Cream_Background_cexijz.png",
+    "https://res.cloudinary.com/daadrhhk9/image/upload/f_auto,q_auto,w_1920/v1795186404/Vibrant_Fruit_Still_Life_on_Cream_Background_cexijz.png",
 
   heroMobile:
-    "https://res.cloudinary.com/daadrhhk9/image/upload/v1795285747/Vibrant_Fruit_Still_Life_with_Fresh_Greenery_qexozj.png",
+    "https://res.cloudinary.com/daadrhhk9/image/upload/f_auto,q_auto,w_900/v1795285747/Vibrant_Fruit_Still_Life_with_Fresh_Greenery_qexozj.png",
 
   heroTablet:
-    "https://res.cloudinary.com/daadrhhk9/image/upload/v1795287579/Vibrant_Tropical_Fruit_Banner_Scene_bnf4qz.png",
+    "https://res.cloudinary.com/daadrhhk9/image/upload/f_auto,q_auto,w_1400/v1795287579/Vibrant_Tropical_Fruit_Banner_Scene_bnf4qz.png",
 
   story:
-    "https://res.cloudinary.com/daadrhhk9/image/upload/v1795621656/Subtract_1_zbzgal.png",
+    "https://res.cloudinary.com/daadrhhk9/image/upload/f_auto,q_auto,w_1000/v1795621656/Subtract_1_zbzgal.png",
 
   blueberries:
-    "https://res.cloudinary.com/daadrhhk9/image/upload/v1795620124/Dewy_Blueberry_Cluster_with_Green_Leaves_za5cxy.png",
+    "https://res.cloudinary.com/daadrhhk9/image/upload/f_auto,q_auto,w_600/v1795620124/Dewy_Blueberry_Cluster_with_Green_Leaves_za5cxy.png",
 
   oranges:
-    "https://res.cloudinary.com/daadrhhk9/image/upload/v1795620442/Juicy_Orange_Slice_with_Leaves_votmhw.png",
+    "https://res.cloudinary.com/daadrhhk9/image/upload/f_auto,q_auto,w_600/v1795620442/Juicy_Orange_Slice_with_Leaves_votmhw.png",
 
   basket:
-    "https://res.cloudinary.com/daadrhhk9/image/upload/v1795620535/Rustic_Crate_of_Fresh_Fruit_ecdkpz.png",
+    "https://res.cloudinary.com/daadrhhk9/image/upload/f_auto,q_auto,w_600/v1795620535/Rustic_Crate_of_Fresh_Fruit_ecdkpz.png",
 
   pineapple:
-    "https://res.cloudinary.com/daadrhhk9/image/upload/v1795619729/Whole_Pineapple_Cut-Out_xylgh4.png",
+    "https://res.cloudinary.com/daadrhhk9/image/upload/f_auto,q_auto,w_600/v1795619729/Whole_Pineapple_Cut-Out_xylgh4.png",
 
   corporate:
-    "https://res.cloudinary.com/daadrhhk9/image/upload/v1795621116/Overflowing_Fruit_Bowl_on_Transparent_Background_c9mgto.png",
+    "https://res.cloudinary.com/daadrhhk9/image/upload/f_auto,q_auto,w_600/v1795621116/Overflowing_Fruit_Bowl_on_Transparent_Background_c9mgto.png",
 
   occasions:
-    "https://res.cloudinary.com/daadrhhk9/image/upload/v1795620751/Overflowing_Wicker_Basket_of_Fresh_Fruit_am3cfj.png",
+    "https://res.cloudinary.com/daadrhhk9/image/upload/f_auto,q_auto,w_600/v1795620751/Overflowing_Wicker_Basket_of_Fresh_Fruit_am3cfj.png",
 };
 
 /* =========================================================
@@ -54,7 +54,7 @@ const CONTACT = {
 
   whatsapp: "910000000000",
 
-  email: "hello@fruite.example",
+  email: "hello@example.com",
 
   instagram: "https://www.instagram.com/yourusername/",
 };
@@ -100,6 +100,7 @@ function ArrowIcon() {
       viewBox="0 0 24 24"
       fill="none"
       className="h-5 w-5"
+      aria-hidden="true"
     >
       <path
         d="M4 12H20M13 5L20 12L13 19"
@@ -149,6 +150,7 @@ function LoadingScreen({ exiting }) {
           src={IMAGES.logo}
           alt="Fruité"
           className="w-[145px] sm:w-[175px] object-contain brightness-0 invert"
+          fetchPriority="high"
         />
 
         <p className="mt-3 text-[9px] font-medium uppercase tracking-[0.3em] text-white/80">
@@ -222,8 +224,6 @@ function Header() {
         }
       });
 
-      /* CONTACT / FOOTER ACTIVE DETECTION */
-
       const contactSection =
         document.getElementById("contact");
 
@@ -289,11 +289,13 @@ function Header() {
         <button
           onClick={() => navigate("home")}
           className="relative z-50"
+          aria-label="Go to Home"
         >
           <img
             src={IMAGES.logo}
             alt="Fruité Logo"
             className="h-[34px] sm:h-[39px] w-auto max-w-[90px] object-contain"
+            decoding="async"
           />
         </button>
 
@@ -340,6 +342,7 @@ function Header() {
           onClick={() => setMenuOpen(!menuOpen)}
           className="relative z-50 flex h-10 w-10 items-center justify-center text-[#124c38] md:hidden"
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
         >
           {menuOpen ? (
             <span className="text-3xl">×</span>
@@ -402,28 +405,29 @@ function Hero() {
     <section
       id="home"
       className="relative min-h-screen min-h-[100svh] w-full overflow-hidden bg-[#f8f6ed] bg-cover bg-center bg-no-repeat"
-      style={{
-        backgroundImage: `url("${IMAGES.heroDesktop}")`,
-      }}
     >
-      {/* MOBILE BACKGROUND */}
+      {/* RESPONSIVE BACKGROUND IMAGES */}
 
-      <div
-        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat md:hidden"
-        style={{
-          backgroundImage: `url("${IMAGES.heroMobile}")`,
-        }}
-      />
+      <picture className="absolute inset-0 z-0 block h-full w-full">
+        <source
+          media="(max-width: 767px)"
+          srcSet={IMAGES.heroMobile}
+        />
 
-      {/* TABLET BACKGROUND */}
+        <source
+          media="(min-width: 768px) and (max-width: 1279px)"
+          srcSet={IMAGES.heroTablet}
+        />
 
-      <div
-        className="absolute inset-0 z-0 hidden bg-cover bg-center bg-no-repeat md:block xl:hidden"
-        style={{
-          backgroundImage: `url("${IMAGES.heroTablet}")`,
-          backgroundPosition: "center center",
-        }}
-      />
+        <img
+          src={IMAGES.heroDesktop}
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          decoding="async"
+          className="h-full w-full object-cover object-center"
+        />
+      </picture>
 
       {/* HERO CONTENT */}
 
@@ -473,6 +477,7 @@ function Hero() {
               viewBox="0 0 18 58"
               fill="none"
               className="h-[58px] w-[18px] shrink-0 max-md:h-[6.5vw] max-md:w-[4.5vw]"
+              aria-hidden="true"
             >
               <path
                 d="M9 1V54M2 47L9 55L16 47"
@@ -654,6 +659,8 @@ function ServicePopup({ service, onClose }) {
             <img
               src={service.image}
               alt={service.title}
+              loading="lazy"
+              decoding="async"
               className="relative z-0 h-full max-h-[340px] w-full object-contain object-bottom md:max-h-[420px]"
             />
           </div>
@@ -757,6 +764,7 @@ function Services() {
                     src={service.image}
                     alt={service.title}
                     loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-contain object-bottom transition-transform duration-500 group-hover:scale-101"
                   />
                 </div>
@@ -871,6 +879,7 @@ function OurStory() {
           src={IMAGES.story}
           alt="Fresh tropical fruits"
           loading="lazy"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
       </div>
@@ -1002,7 +1011,10 @@ function Testimonials() {
                 - {item.name}
               </p>
 
-              <div className="mt-2 flex gap-1 text-[19px] text-[#e8a929]">
+              <div
+                className="mt-2 flex gap-1 text-[19px] text-[#e8a929]"
+                aria-label="5 out of 5 stars"
+              >
                 ★★★★★
               </div>
             </div>
@@ -1066,6 +1078,8 @@ function Footer() {
               <img
                 src={IMAGES.logo}
                 alt="Fruité Logo"
+                loading="lazy"
+                decoding="async"
                 className="h-[52px] w-auto max-w-[160px] object-contain brightness-0 invert"
               />
             </button>
@@ -1236,26 +1250,64 @@ function Home() {
 
     window.scrollTo(0, 0);
 
+    const previousOverflow =
+      document.documentElement.style.overflow;
+
     document.documentElement.style.overflow = "hidden";
 
-    const exitTimer = window.setTimeout(() => {
-      setExiting(true);
-    }, 2200);
+    let exitTimer;
+    let removeTimer;
 
-    const removeTimer = window.setTimeout(() => {
-      setLoading(false);
+    const minimumDisplayTime = 700;
+    const maximumDisplayTime = 1800;
 
-      document.documentElement.style.overflow = "";
+    const startTime = Date.now();
 
-      window.scrollTo(0, 0);
-    }, 3200);
+    const finishLoading = () => {
+      const elapsed = Date.now() - startTime;
+
+      const remainingTime = Math.max(
+        0,
+        minimumDisplayTime - elapsed
+      );
+
+      exitTimer = window.setTimeout(() => {
+        setExiting(true);
+
+        removeTimer = window.setTimeout(() => {
+          setLoading(false);
+
+          document.documentElement.style.overflow =
+            previousOverflow;
+
+          window.scrollTo(0, 0);
+        }, 1000);
+      }, Math.min(remainingTime, maximumDisplayTime));
+    };
+
+    const fallbackTimer = window.setTimeout(
+      finishLoading,
+      maximumDisplayTime
+    );
+
+    if (document.readyState === "complete") {
+      window.clearTimeout(fallbackTimer);
+      finishLoading();
+    } else {
+      window.addEventListener("load", finishLoading, {
+        once: true,
+      });
+    }
 
     return () => {
+      window.clearTimeout(fallbackTimer);
       window.clearTimeout(exitTimer);
-
       window.clearTimeout(removeTimer);
 
-      document.documentElement.style.overflow = "";
+      window.removeEventListener("load", finishLoading);
+
+      document.documentElement.style.overflow =
+        previousOverflow;
     };
   }, []);
 
